@@ -332,17 +332,17 @@ dialog::backdrop { background: #153b2bb8; }
 </dialog>
 
 <script>
-// Replace these sample activities with your family's plans later.
+// Your family's Advent activities, in date order.
 const activities = [
   { title: "Personalized Ornament Surprise", icon: "🎄", description: "Kick off Advent by unwrapping the personalized Christmas ornament made just for each family member. Take turns sharing what makes each ornament special, then hang them on the tree!", supplies: "Each family member's personalized ornament, ornament hooks, Christmas tree" },
-  { title: "Make Paper Snowflakes", icon: "❄️", description: "Cut and unfold paper to make beautiful winter snowflakes.", supplies: "White paper, child-safe scissors, string or tape" },
+  { title: "Write Letters to the Elderly", icon: "💌", description: "Create cheerful holiday letters or cards to brighten the season for older adults in a local care home or community. Share kind words, drawings, and holiday wishes.", supplies: "Cardstock or stationery, markers, stickers, envelopes; coordinate delivery with the care home or community organization", link: "https://loveforourelders.org/letter-requests", linkText: "Visit Love for Our Elders to see the letter requests" },
   { title: "Hot Chocolate Bar", icon: "☕", description: "Create your own special cup of hot chocolate.", supplies: "Hot chocolate, marshmallows, whipped cream, mugs" },
   { title: "Family Game Night", icon: "🎲", description: "Follow a scavenger hunt with clues to discover the family game for tonight. Once you find it, gather everyone together, choose teams if you like, and enjoy playing together! Every Family Game Night includes a game-finding scavenger hunt.", supplies: "A new or favorite family board game, clues for the scavenger hunt, and snacks" },
   { title: "Christmas Cookie Decorating", icon: "🍪", description: "Let's decorate sweet treats with icing and sprinkles!", supplies: "Sugar cookies, icing, sprinkles, plates" },
   { title: "Holiday House Craft", icon: "🏠", description: "Build and decorate a festive little holiday house together. Make it your own with windows, a snowy roof, lights, and other Christmas decorations!", supplies: "Small cardboard boxes or a paper house template, colored paper, markers, crayons, glue, scissors, cotton balls for snow, stickers, and other craft decorations" },
   { title: "Christmas Light Bingo", icon: "🚗", description: "Take a drive to see Christmas lights! Each person gets a different bingo card. Mark off the decorations you spot and see who gets five in a row first. Five printable Christmas Light Bingo cards are included below.", supplies: "Printed Christmas Light Bingo cards, pens or pencils, clipboard or firm surface to write on", bingo: true },
   { title: "Christmas Zoo Lights", icon: "🦁", description: "Bundle up and enjoy a festive evening seeing the zoo transformed with Christmas lights. Check the zoo's schedule and ticket information before you go!", supplies: "Zoo Lights tickets, warm coats, hats, gloves, comfortable shoes" },
-  { title: "Write Letters to the Elderly", icon: "💌", description: "Create cheerful holiday letters or cards to brighten the season for older adults in a local care home or community. Share kind words, drawings, and holiday wishes.", supplies: "Cardstock or stationery, markers, stickers, envelopes; coordinate delivery with the care home or community organization" },
+  { title: "Make Paper Snowflakes", icon: "❄️", description: "Cut and unfold paper to make beautiful winter snowflakes.", supplies: "White paper, child-safe scissors, string or tape" },
   { title: "Christmas Would You Rather & Breakfast Treat", icon: "🥞", description: "Start the morning with a special breakfast treat and a round of Christmas-themed Would You Rather questions before heading to school. Keep it light, silly, and fun for everyone!", supplies: "A favorite breakfast treat and a list of Christmas-themed Would You Rather questions" },
   { title: "Christmas Movie Night", icon: "🎬", description: "Put on cozy pajamas, make some popcorn, and enjoy a favorite holiday movie together!", supplies: "Favorite Christmas movie, blankets, popcorn, favorite snacks" },
   { title: "Christmas Craft Time", icon: "🎨", description: "Make a special decoration for the tree.", supplies: "Paper, crayons, glue, ribbon, craft supplies" },
@@ -473,6 +473,20 @@ for (let day = 1; day <= 24; day++) {
       document.getElementById("supplies").innerHTML =
         "<strong>What you'll need:</strong><br>" +
         activity.supplies.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      if (activity.link) {
+        const activityLink = document.createElement("a");
+        activityLink.href = activity.link;
+        activityLink.textContent = activity.linkText || "Visit this website";
+        activityLink.target = "_blank";
+        activityLink.rel = "noopener noreferrer";
+        activityLink.style.display = "inline-block";
+        activityLink.style.marginTop = "12px";
+        activityLink.style.fontWeight = "bold";
+        activityLink.style.color = "#176b45";
+        document.getElementById("supplies").appendChild(activityLink);
+      }
+
       bingoSection.hidden = !activity.bingo;
       if (activity.bingo) createBingoCards();
       reveal.showModal();
